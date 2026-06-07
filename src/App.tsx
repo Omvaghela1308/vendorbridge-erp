@@ -90,12 +90,11 @@ export default function App() {
     }
 
     // Check if session already exists
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (session?.user) {
-        syncUserProfile(session.user.id);
-      } else {
-        setIsLoading(false);
+        await syncUserProfile(session.user.id);
       }
+      setIsLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
